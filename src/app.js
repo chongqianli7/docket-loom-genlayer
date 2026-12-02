@@ -10,7 +10,7 @@ let demo,config,wallet,record,id,busy=false,revision=0
 const providers=new Map()
 const receipts=new Map()
 const reason={
-  OPEN_WINDOW:'The published dates passed the internal cutoff rule.',
+  OPEN_WINDOW:'The official comment window is currently open; the internal cutoff has not passed.',
   MISSING_DATES:'The official record has no complete comment window. This dossier cannot be signed off.',
   NOT_FOUND:'The Federal Register could not find this document.',
   NOT_PUBLISHED:'The notice is not yet published.',

@@ -2,7 +2,7 @@
 
 Docket Loom turns public consultation preparation into a verifiable internal handoff. An organizer seals an exact draft with SHA-256 and assigns a separate reviewer. The reviewer verifies the official comment dates through GenLayer and approves the matching draft. The organizer can only issue the handoff once the contract independently rechecks the dates. An issued dossier can be downloaded as JSON and checked by ID.
 
-[Open the consultation desk](https://chongqianli7.github.io/docket-loom-genlayer/) · [Script-signed evidence](evidence/script.json) · [Official lint output](evidence/lint.txt)
+[Open the consultation desk](https://chongqianli7.github.io/docket-loom-genlayer/) · [Stable Studionet contract](https://explorer-studio.genlayer.com/address/0x416B5e5eA9fc94Df4852DFCd5dF3cE4A5eF08b25) · [Script-signed evidence](evidence/script.json) · [Official lint output](evidence/lint.txt)
 
 ## Workflow
 
@@ -18,7 +18,7 @@ Draft text stays off chain. Anyone with the original text can recompute its UTF-
 
 ## Consensus and failure handling
 
-`inspect` and `issue` independently fetch a fixed Federal Register API endpoint through GenVM's nondeterministic web interface. The strict equivalence principle requires validators to reproduce the exact normalized document dates or the same explicit absent-record result. A missing window or a changed window prevents issuance. Upstream server failures abort the operation without advancing the dossier. Permissions, digest equality and cutoff are contract rules. HELD and ISSUED are terminal. A new dossier can be created when facts or drafts change.
+`inspect` and `issue` independently fetch the [official Federal Register Documents API](https://www.federalregister.gov/developers/documentation/api/v1), using a fixed origin and the dossier document number to request the publication and comment closing dates through GenVM's nondeterministic web interface. The strict equivalence principle requires validators to reproduce the exact normalized document dates or the same explicit absent-record result. A missing window or a changed window prevents issuance. Upstream server failures abort the operation without advancing the dossier. Permissions, digest equality and cutoff are contract rules. HELD and ISSUED are terminal. A new dossier can be created when facts or drafts change.
 
 The production build uses MetaMask or OKX Wallet via EIP-6963 or a compatible EIP-1193 provider. The production package excludes the temporary-wallet module. The separate browser test build generates temporary test wallets in memory.
 
