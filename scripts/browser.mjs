@@ -10,11 +10,18 @@ if(fs.existsSync(output))throw Error('Choose a new evidence path')
 const config=JSON.parse(fs.readFileSync('public/deployment.json'))
 const launch={executablePath:process.env.DOCKET_CHROME,channel:process.env.DOCKET_CHROME_CHANNEL,
   args:process.env.DOCKET_CHROME_ARGS?JSON.parse(process.env.DOCKET_CHROME_ARGS):undefined}
-const report={address:config.address,signing:'Browser Demo accounts',viewports:[],transactions:{},state:{}}
+const report={address:config.address,productionUrl:prod,signing:process.env.DOCKET_VISITOR_ONLY==='1'?'Read-only visitor':'Browser Demo accounts',viewports:[],transactions:{},state:{}}
 const save=()=>fs.writeFileSync(output,JSON.stringify(report,(_,v)=>typeof v==='bigint'?String(v):v,2)+'\n')
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const walletLabel='Connect Wallet'
 async function prepare(page){
+  if(process.env.DOCKET_PAGE_RELAY&&prod.startsWith('https://')){
+    const origin=new URL(prod).origin
+    await page.route(origin+'/**',async route=>{
+      const response=await fetch(route.request().url(),{signal:AbortSignal.timeout(60000)})
+      await route.fulfill({status:response.status,headers:Object.fromEntries(response.headers.entries()),body:Buffer.from(await response.arrayBuffer())})
+    })
+  }
   if(!process.env.DOCKET_RELAY)return
   await page.route('https://studio.genlayer.com/api',async route=>{
     const r=route.request()
@@ -37,13 +44,20 @@ for(const [width,height] of [[1440,1000],[390,844]]){
     await page.getByRole('button',{name:walletLabel}).click()
     assert.equal(await page.getByText('Demo / Test Wallet',{exact:true}).count(),0)
     await page.getByRole('button',{name:'Close',exact:true}).click()
+    const downloadPromise=page.waitForEvent('download')
+    await page.getByRole('button',{name:'Download handoff JSON',exact:true}).click()
+    const handoff=JSON.parse(fs.readFileSync(await (await downloadPromise).path()))
+    assert.equal(handoff.state,'ISSUED')
+    assert.equal(handoff.contract,config.address)
     await page.getByRole('button',{name:'Missing dates',exact:true}).click()
     await page.locator('#record .tag').filter({hasText:'HELD'}).waitFor()
+    await page.locator('#record').scrollIntoViewIfNeeded()
     await page.screenshot({path:'evidence/viewport-'+width+'.png',animations:'disabled'})
-    report.viewports.push({width,height,readOnly:true,overflow:false,formalWalletEntry:true})
+    report.viewports.push({width,height,readOnly:true,overflow:false,formalWalletEntry:true,downloadedHandoff:true})
     save()
   }finally{await browser.close()}
 }
+if(process.env.DOCKET_VISITOR_ONLY==='1')process.exit(0)
 const browser=await chromium.launch(launch)
 try{
   const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'})

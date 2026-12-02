@@ -43,3 +43,12 @@ sha256sum contracts/docket_loom.py
 To deploy and execute a new test run, use `node scripts/live.mjs evidence/new-run.json` with the authorized Stable Studionet faucet. This script signs real transactions and changes the local deployment manifest after success. The examples require an open Federal Register announcement and may need new document numbers after the current example expires. To reproduce browser acceptance, serve `dist` and `dist-demo` on ports 4173 and 4174 after `npm run build:demo`, set `DOCKET_CHROME` to a Chromium executable, and run `node scripts/browser.mjs evidence/new-browser-run.json`.
 
 A validated public window can be corrected by the source after a dossier is issued. The receipt records the facts at issuance. The workflow uses the Federal Register structured metadata only and does not cross-check other comment systems.
+
+## Acceptance evidence
+
+- Dossier 1 was issued after checking Federal Register document 2026-24372. [Issuance transaction](https://explorer-studio.genlayer.com/tx/0x134d2bee334b539a666202b3839f0766f29437bfc238cd0e10139ab1eff1cf9a)
+- Dossier 2 was held because Federal Register document 2024-18824 has no closing date. The successful validation transaction wrote a blocked business outcome. [Hold transaction](https://explorer-studio.genlayer.com/tx/0xa6394591cc21b65e30bd7ac0423000fed5b29434246de2cd26a4d0e7325c320c)
+- Dossier 3 was issued after four browser-signed transactions using separate test identities. [Browser receipts](evidence/browser.json) · [Independent read-only verification](evidence/verify.txt)
+- The published site was checked in Chromium at 1440 × 1000 and 390 × 844, including the interactive folio, wallet entrance, downloadable issued handoff and held record. The headless setup relayed real HTTPS responses. [Visitor evidence](evidence/public-visitor.json) · [Desktop](evidence/folio-1440.png) · [Narrow viewport](evidence/folio-390.png) · [Desktop held record](evidence/viewport-1440.png) · [Narrow held record](evidence/viewport-390.png)
+
+The browser signature test used the separate Demo build. Physical phones and live wallet extensions were outside that browser run. Upstream outage and validator disagreement were covered by local unit tests.

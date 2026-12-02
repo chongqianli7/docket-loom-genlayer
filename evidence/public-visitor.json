@@ -1,0 +1,26 @@
+{
+  "address": "0x416B5e5eA9fc94Df4852DFCd5dF3cE4A5eF08b25",
+  "productionUrl": "https://chongqianli7.github.io/docket-loom-genlayer/",
+  "signing": "Read-only visitor",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "readOnly": true,
+      "overflow": false,
+      "formalWalletEntry": true,
+      "downloadedHandoff": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "readOnly": true,
+      "overflow": false,
+      "formalWalletEntry": true,
+      "downloadedHandoff": true
+    }
+  ],
+  "transactions": {},
+  "state": {},
+  "transport": "Real published assets and Stable Studionet RPC via a host HTTPS relay for headless Chromium"
+}
